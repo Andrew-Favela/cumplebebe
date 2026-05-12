@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Feliz Cumpleaños ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#0b0b0f;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Fondo blur tipo Apple */
+
+.background-glow{
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    overflow:hidden;
+}
+
+.glow{
+    position:absolute;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    filter:blur(120px);
+    opacity:.35;
+    animation:float 10s ease-in-out infinite;
+}
+
+.glow1{
+    background:#ff4d88;
+    top:-100px;
+    left:-120px;
+}
+
+.glow2{
+    background:#7a5cff;
+    bottom:-120px;
+    right:-120px;
+    animation-delay:2s;
+}
+
+.glow3{
+    background:#ffb347;
+    top:40%;
+    left:40%;
+    animation-delay:4s;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0px) translateX(0px);
+    }
+    50%{
+        transform:translateY(-25px) translateX(20px);
+    }
+}
+
+/* Partículas */
+
+canvas{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px 20px;
+}
+
+.badge{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.1);
+    padding:10px 18px;
+    border-radius:999px;
+    backdrop-filter:blur(20px);
+    margin-bottom:24px;
+    font-size:.9rem;
+}
+
+.hero h1{
+    font-size:clamp(3rem,8vw,7rem);
+    line-height:1;
+    font-weight:700;
+    letter-spacing:-4px;
+    margin-bottom:20px;
+}
+
+.gradient-text{
+    background:linear-gradient(90deg,#ff7eb3,#ff758c,#a18cd1);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+    max-width:700px;
+    color:#d1d1d1;
+    font-size:1.2rem;
+    line-height:1.8;
+}
+
+.buttons{
+    margin-top:40px;
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.btn{
+    padding:16px 28px;
+    border:none;
+    border-radius:18px;
+    cursor:pointer;
+    font-size:1rem;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-primary{
+    background:white;
+    color:black;
+}
+
+.btn-primary:hover{
+    transform:translateY(-4px);
+}
+
+.btn-secondary{
+    background:rgba(255,255,255,0.08);
+    color:white;
+    border:1px solid rgba(255,255,255,0.12);
+    backdrop-filter:blur(20px);
+}
+
+.btn-secondary:hover{
+    background:rgba(255,255,255,0.14);
+}
+
+/* Cards */
+
+.section{
+    padding:120px 20px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.section-title{
+    font-size:clamp(2rem,5vw,4rem);
+    margin-bottom:60px;
+    text-align:center;
+    letter-spacing:-2px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:24px;
+}
+
+.card{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:30px;
+    padding:30px;
+    backdrop-filter:blur(20px);
+    transition:.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    border-color:rgba(255,255,255,0.2);
+}
+
+.card::before{
+    content:'';
+    position:absolute;
+    width:200px;
+    height:200px;
+    background:rgba(255,255,255,0.05);
+    border-radius:50%;
+    top:-120px;
+    right:-80px;
+}
+
+.card h3{
+    font-size:1.5rem;
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#d6d6d6;
+    line-height:1.7;
+}
+
+/* Timeline */
+
+.timeline{
+    display:flex;
+    flex-direction:column;
+    gap:30px;
+}
+
+.timeline-item{
+    background:rgba(255,255,255,0.05);
+    border-radius:24px;
+    padding:28px;
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+}
+
+.timeline-item span{
+    color:#ff9ec7;
+    font-weight:600;
+}
+
+/* Carta */
+
+.love-letter{
+    text-align:center;
+    max-width:800px;
+    margin:auto;
+    background:rgba(255,255,255,0.06);
+    padding:50px;
+    border-radius:36px;
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+}
+
+.love-letter p{
+    font-size:1.15rem;
+    line-height:2;
+    color:#e6e6e6;
+}
+
+/* Footer */
+
+footer{
+    padding:60px 20px;
+    text-align:center;
+    color:#999;
+}
+
+/* Animaciones */
+
+.fade-up{
+    opacity:0;
+    transform:translateY(50px);
+    transition:1s;
+}
+
+.fade-up.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* Música */
+
+.music-btn{
+    position:fixed;
+    top:20px;
+    right:20px;
+    z-index:1000;
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    border:none;
+    background:rgba(255,255,255,0.08);
+    color:white;
+    font-size:1.2rem;
+    backdrop-filter:blur(20px);
+    cursor:pointer;
+    border:1px solid rgba(255,255,255,0.12);
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    .hero h1{
+        letter-spacing:-2px;
+    }
+
+    .love-letter{
+        padding:30px;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-glow">
+    <div class="glow glow1"></div>
+    <div class="glow glow2"></div>
+    <div class="glow glow3"></div>
+</div>
+
+<canvas id="particles"></canvas>
+
+<button class="music-btn" id="musicBtn">🎵</button>
+
+<!-- AUDIO -->
+<audio id="bgMusic" loop>
+    <!-- CAMBIA ESTE LINK POR TU CANCIÓN -->
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="badge">
+        ✨ Para la niña más hermosa del mundo
+    </div>
+
+    <h1>
+        Feliz Cumpleaños <br>
+        <span class="gradient-text">Mi Amor ❤️</span>
+    </h1>
+
+    <p>
+        Hoy es un día especial porque nació la persona que ilumina mi vida,
+        la que me hace sonreír incluso en los días difíciles y la que convierte
+        cada momento en algo mágico.
+    </p>
+
+    <div class="buttons">
+        <button class="btn btn-primary" onclick="scrollToSection('memories')">
+            Ver recuerdos
+        </button>
+
+        <button class="btn btn-secondary" onclick="showMessage()">
+            Mensaje secreto
+        </button>
+    </div>
+
+</section>
+
+<!-- CARDS -->
+<section class="section fade-up" id="memories">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Cosas que amo de ti
+        </h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Tu sonrisa ✨</h3>
+                <p>
+                    Porque literalmente ilumina cualquier lugar y siempre logra
+                    alegrarme incluso en mis peores días.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Tu forma de ser ❤️</h3>
+                <p>
+                    Eres una persona increíble, auténtica, dulce y especial.
+                    Nunca cambies eso.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Nuestros momentos 🌙</h3>
+                <p>
+                    Desde las conversaciones simples hasta las salidas más especiales,
+                    cada instante contigo vale muchísimo.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TIMELINE -->
+<section class="section fade-up">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Nuestra historia
+        </h2>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <span>El día que te conocí</span>
+                <p>
+                    Ese día no sabía que terminarías siendo alguien tan importante
+                    para mí.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <span>Nuestras primeras salidas</span>
+                <p>
+                    Cada momento contigo empezó a sentirse diferente,
+                    especial y único.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <span>Hoy ❤️</span>
+                <p>
+                    Y hoy solo quiero recordarte cuánto te amo y lo feliz que soy
+                    de tenerte en mi vida.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CARTA -->
+<section class="section fade-up">
+
+    <div class="container">
+
+        <div class="love-letter">
+
+            <h2 class="section-title">
+                Una carta para ti 💌
+            </h2>
+
+            <p>
+                Gracias por existir, por acompañarme, por escucharme,
+                por tus abrazos, tus besos y tu cariño.
+                <br><br>
+
+                Deseo que este nuevo año de tu vida esté lleno de felicidad,
+                sueños cumplidos y muchísimos momentos hermosos.
+                <br><br>
+
+                Y quiero seguir estando ahí para vivirlos contigo.
+                <br><br>
+
+                Te amo muchísimo ❤️
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    Hecho con muchísimo amor 💖
+</footer>
+
+<script>
+
+/* Scroll */
+
+function scrollToSection(id){
+    document.getElementById(id).scrollIntoView({
+        behavior:'smooth'
+    });
+}
+
+/* Mensaje sorpresa */
+
+function showMessage(){
+
+    const messages = [
+        "Eres lo mejor que me ha pasado ❤️",
+        "Contigo todo se siente más bonito ✨",
+        "Tu sonrisa es mi lugar favorito 😊",
+        "Gracias por existir 💖",
+        "Siempre tú ❤️"
+    ];
+
+    const random =
+        messages[Math.floor(Math.random() * messages.length)];
+
+    alert(random);
+}
+
+/* Música */
+
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+let playing = false;
+
+musicBtn.addEventListener("click", () => {
+
+    if(!playing){
+        music.play();
+        musicBtn.innerHTML = "⏸";
+        playing = true;
+    }else{
+        music.pause();
+        musicBtn.innerHTML = "🎵";
+        playing = false;
+    }
+
+});
+
+/* Fade Animation */
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+
+    });
+
+});
+
+document.querySelectorAll(".fade-up").forEach(el => {
+    observer.observe(el);
+});
+
+/* Partículas */
+
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for(let i = 0; i < 80; i++){
+
+    particles.push({
+        x:Math.random() * canvas.width,
+        y:Math.random() * canvas.height,
+        radius:Math.random() * 2,
+        speedY:Math.random() * 0.5 + 0.2
+    });
+
+}
+
+function animate(){
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle = "rgba(255,255,255,0.7)";
+
+    particles.forEach(p => {
+
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+        ctx.fill();
+
+        p.y -= p.speedY;
+
+        if(p.y < 0){
+            p.y = canvas.height;
+            p.x = Math.random() * canvas.width;
+        }
+
+    });
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+window.addEventListener("resize", () => {
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+});
+
+</script>
+
+</body>
+</html>
